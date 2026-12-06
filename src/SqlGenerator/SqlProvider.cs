@@ -28,5 +28,10 @@ public enum SqlProvider
     /// <summary>
     /// Oracle
     /// </summary>
-    Oracle
+    Oracle,
+
+    /// <summary>
+    ///     MariaDB
+    /// </summary>
+    MariaDB
 }

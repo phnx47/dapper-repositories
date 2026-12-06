@@ -50,10 +50,10 @@ public partial class SqlGenerator<TEntity>
             if (joinEntity == null)
                 continue;
 
-            // "UPDATE t1 JOIN t2 ON ... SET ..." is MySQL-only syntax; every other provider rejects it at parse time
-            if (Provider != SqlProvider.MySQL)
+            // "UPDATE t1 JOIN t2 ON ... SET ..." is MySQL/MariaDB-only syntax; every other provider rejects it at parse time
+            if (Provider is not (SqlProvider.MySQL or SqlProvider.MariaDB))
                 throw new NotSupportedException(
-                    $"Update with joins isn't supported for {Provider}, only for MySQL. Update [{joinProperty.Name}] with a separate query");
+                    $"Update with joins isn't supported for {Provider}, only for MySQL and MariaDB. Update [{joinProperty.Name}] with a separate query");
 
             var dict = properties.ToDictionary(prop => $"{prop.PropertyInfo.ReflectedType?.Name}{prop.PropertyName}",
                 prop => joinType.GetProperty(prop.PropertyName)?.GetValue(joinEntity, null));

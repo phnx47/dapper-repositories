@@ -63,7 +63,7 @@ public class SQLiteGeneratorTests
         var user = new User { Id = 10, Name = "John", Addresses = new Address() };
         var ex = Assert.Throws<NotSupportedException>(() => sqlGenerator.GetUpdate(user, x => x.Addresses));
 
-        Assert.Contains("only for MySQL", ex.Message);
+        Assert.Contains("only for MySQL and MariaDB", ex.Message);
     }
 
     [Fact]

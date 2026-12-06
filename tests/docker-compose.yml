@@ -5,6 +5,12 @@ services:
       MYSQL_ROOT_PASSWORD: ${TEST_DB_PASS}
     ports:
       - "3306:3306"
+  mariadb:
+    image: mariadb:12
+    environment:
+      MARIADB_ROOT_PASSWORD: ${TEST_DB_PASS}
+    ports:
+      - "3307:3306"
   mssql:
     image: mcr.microsoft.com/mssql/server:2025-latest
     environment:

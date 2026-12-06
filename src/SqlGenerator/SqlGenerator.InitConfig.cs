@@ -22,6 +22,7 @@ public partial class SqlGenerator<TEntity>
                     break;
 
                 case SqlProvider.MySQL:
+                case SqlProvider.MariaDB:
                 case SqlProvider.SQLite:
                     InitMetaData("`", "`");
                     break;

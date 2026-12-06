@@ -173,7 +173,7 @@ public partial class SqlGenerator<TEntity>
         return Provider switch
         {
             SqlProvider.MSSQL => $"[{columnIdentifier.Replace(".", "].[")}]",
-            SqlProvider.MySQL or SqlProvider.SQLite => $"`{columnIdentifier.Replace(".", "`.`")}`",
+            SqlProvider.MySQL or SqlProvider.MariaDB or SqlProvider.SQLite => $"`{columnIdentifier.Replace(".", "`.`")}`",
             SqlProvider.PostgreSQL => $"\"{columnIdentifier.Replace(".", "\".\"")}\"",
             _ => columnIdentifier
         };
