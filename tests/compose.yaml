@@ -6,7 +6,7 @@ services:
     ports:
       - "3306:3306"
   mariadb:
-    image: docker.io/library/mariadb:12
+    image: docker.io/library/mariadb:13
     environment:
       MARIADB_ROOT_PASSWORD: ${TEST_DB_PASS}
     ports:

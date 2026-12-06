@@ -32,7 +32,7 @@ jobs:
         ports:
           - "3306:3306"
       mariadb:
-        image: docker.io/library/mariadb:12
+        image: docker.io/library/mariadb:13
         env:
           MARIADB_ROOT_PASSWORD: ${{ env.TEST_DB_PASS }}
         ports:
