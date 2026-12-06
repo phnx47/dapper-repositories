@@ -2,7 +2,7 @@ using System;
 using Dapper;
 using Repositories.Base;
 
-namespace Repositories.MySQL.Tests;
+namespace Repositories.MySQLCompatible.Tests;
 
 public class DatabaseFixture : IDisposable
 {

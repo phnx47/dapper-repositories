@@ -2,9 +2,9 @@ using MicroOrm.Dapper.Repositories.DbContext;
 using Repositories.Base;
 using Xunit;
 
-namespace Repositories.MySQL.Tests;
+namespace Repositories.MySQLCompatible.Tests;
 
-public class MySqlDbContextTests(MySqlClientDatabaseFixture fixture) : BaseDbContextTests, IClassFixture<MySqlClientDatabaseFixture>
+public class MySqlClientDbContextTests(MySqlClientDatabaseFixture fixture) : BaseDbContextTests, IClassFixture<MySqlClientDatabaseFixture>
 {
     private readonly IDapperDbContext _context = fixture.Db;
 

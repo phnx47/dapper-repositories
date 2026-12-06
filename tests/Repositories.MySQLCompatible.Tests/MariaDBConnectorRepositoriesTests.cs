@@ -3,9 +3,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace Repositories.MySQL.Tests;
+namespace Repositories.MySQLCompatible.Tests;
 
-public class MySqlConnectorRepositoriesTests(MySqlConnectorDatabaseFixture fixture) : RepositoriesTests<MySqlConnectorDatabaseFixture>(fixture)
+public class MariaDBConnectorRepositoriesTests(MariaDBConnectorDatabaseFixture fixture) : RepositoriesTests<MariaDBConnectorDatabaseFixture>(fixture)
 {
     [Fact]
     public async Task CancellationTokenSource_Cancel()

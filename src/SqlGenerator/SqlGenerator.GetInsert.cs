@@ -46,6 +46,7 @@ public partial class SqlGenerator<TEntity>
                     break;
 
                 case SqlProvider.MySQL:
+                case SqlProvider.MariaDB:
                     query.SqlBuilder.Append("; SELECT CONVERT(LAST_INSERT_ID(), SIGNED INTEGER) AS " + IdentitySqlProperty.ColumnName);
                     break;
 

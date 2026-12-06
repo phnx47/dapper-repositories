@@ -6,7 +6,7 @@ using Xunit;
 
 [assembly: CollectionBehavior(CollectionBehavior.CollectionPerAssembly)]
 
-namespace Repositories.MySQL.Tests;
+namespace Repositories.MySQLCompatible.Tests;
 
 public abstract class RepositoriesTests<TFixture>(DatabaseFixture fixture) : BaseRepositoriesTests(fixture.Db), IClassFixture<TFixture>
     where TFixture : DatabaseFixture

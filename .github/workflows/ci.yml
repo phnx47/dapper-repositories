@@ -26,11 +26,17 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mysql:
-        image: mysql:26-oracle
+        image: docker.io/library/mysql:26-oracle
         env:
           MYSQL_ROOT_PASSWORD: ${{ env.TEST_DB_PASS }}
         ports:
           - "3306:3306"
+      mariadb:
+        image: docker.io/library/mariadb:12
+        env:
+          MARIADB_ROOT_PASSWORD: ${{ env.TEST_DB_PASS }}
+        ports:
+          - "3307:3306"
       mssql:
         image: mcr.microsoft.com/mssql/server:2025-latest
         env:
@@ -39,13 +45,13 @@ jobs:
         ports:
           - "1433:1433"
       oracle:
-        image: gvenzl/oracle-free:23-slim-faststart
+        image: docker.io/gvenzl/oracle-free:23-slim-faststart
         env:
           ORACLE_PASSWORD: ${{ env.TEST_DB_PASS }}
         ports:
           - "1521:1521"
       postgres:
-        image: postgres:19-alpine
+        image: docker.io/library/postgres:19-alpine
         ports:
           - "5432:5432"
         env:
